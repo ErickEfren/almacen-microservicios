@@ -1,0 +1,18 @@
+{
+  "name": "almacen-microservicios",
+  "version": "3.0.0",
+  "description": "Almacén de una tienda con microservicios: gateway, catálogo, inventario, pedidos y pagos, con un front web conectado al gateway.",
+  "main": "microservicios/iniciar.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node microservicios/iniciar.js",
+    "start:gateway": "node microservicios/gateway/index.js",
+    "start:catalogo": "node microservicios/catalogo/index.js",
+    "start:inventario": "node microservicios/inventario/index.js",
+    "start:pedidos": "node microservicios/pedidos/index.js",
+    "start:pagos": "node microservicios/pagos/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

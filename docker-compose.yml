@@ -1,0 +1,36 @@
+services:
+  catalogo:
+    build: .
+    command: node microservicios/catalogo/index.js
+    environment:
+      PORT: 8081
+  inventario:
+    build: .
+    command: node microservicios/inventario/index.js
+    environment:
+      PORT: 8082
+  pagos:
+    build: .
+    command: node microservicios/pagos/index.js
+    environment:
+      PORT: 8084
+  pedidos:
+    build: .
+    command: node microservicios/pedidos/index.js
+    environment:
+      PORT: 8083
+      CATALOGO_URL: http://catalogo:8081
+      INVENTARIO_URL: http://inventario:8082
+      PAGOS_URL: http://pagos:8084
+  gateway:
+    build: .
+    command: node microservicios/gateway/index.js
+    environment:
+      PORT: 8080
+      CATALOGO_URL: http://catalogo:8081
+      INVENTARIO_URL: http://inventario:8082
+      PEDIDOS_URL: http://pedidos:8083
+      PAGOS_URL: http://pagos:8084
+    ports:
+      - "8080:8080"
+    depends_on: [catalogo, inventario, pagos, pedidos]
